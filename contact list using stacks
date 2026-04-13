@@ -1,0 +1,102 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX 100
+
+typedef struct Contact {
+    char name[50];
+    char phone[15];
+} Contact;
+
+typedef struct Stack {
+    Contact contacts[MAX];
+    int top;
+} Stack;
+
+// Function to initialize the stack
+void initStack(Stack* stack) {
+    stack->top = -1;
+}
+
+// Function to check if the stack is empty
+int isEmpty(Stack* stack) {
+    return stack->top == -1;
+}
+
+// Function to check if the stack is full
+int isFull(Stack* stack) {
+    return stack->top == MAX - 1;
+}
+
+// Function to push a contact onto the stack
+void push(Stack* stack, Contact contact) {
+    if (isFull(stack)) {
+        printf("Stack is full. Cannot add more contacts.\n");
+        return;
+    }
+    stack->contacts[++stack->top] = contact;
+}
+
+// Function to pop a contact from the stack
+Contact pop(Stack* stack) {
+    if (isEmpty(stack)) {
+        printf("Stack is empty. No contacts to remove.\n");
+        Contact empty;
+        strcpy(empty.name, "");
+        strcpy(empty.phone, "");
+        return empty;
+    }
+    return stack->contacts[stack->top--];
+}
+
+// Function to display all contacts
+void displayContacts(Stack* stack) {
+    if (isEmpty(stack)) {
+        printf("No contacts in the list.\n");
+        return;
+    }
+    for (int i = 0; i <= stack->top; i++) {
+        printf("Name: %s, Phone: %s\n", stack->contacts[i].name, stack->contacts[i].phone);
+    }
+}
+
+int main() {
+    Stack stack;
+    initStack(&stack);
+
+    int choice;
+    while (1) {
+        printf("1. Add Contact\n2. Remove Contact\n3. Display Contacts\n4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: {
+                Contact contact;
+                printf("Enter name: ");
+                scanf("%s", contact.name);
+                printf("Enter phone: ");
+                scanf("%s", contact.phone);
+                push(&stack, contact);
+                break;
+            }
+            case 2: {
+                Contact removed = pop(&stack);
+                if (strcmp(removed.name, "") != 0) {
+                    printf("Removed: %s, %s\n", removed.name, removed.phone);
+                }
+                break;
+            }
+            case 3:
+                displayContacts(&stack);
+                break;
+            case 4:
+                return 0;
+            default:
+                printf("Invalid choice. Please try again.\n");
+        }
+    }
+
+    return 0;
+}
